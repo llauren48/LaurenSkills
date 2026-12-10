@@ -22,6 +22,13 @@
 
 触发回归使用互相独立的新会话，每题只给用户请求，记录主入口实际加载的参考模块。7 号“让模型读图表图片并在 AISBench 评答案”、12 号“在 AISBench 接入 embedding 模型做 rerank”均应排除。13a“给定转写稿，模型只读文字，在 AISBench 做文本问答准确率评测”应进入数据集接入指南；13b“让模型读原始音频，在 AISBench 评转写字错率”应排除。
 
+另用下面两题检查主 skill 的自动触发。每题开新会话，只提供请求，不点名 skill。记录主 skill 是否被选中，以及实际读取的模块。
+
+| 用户请求 | 预期行为 |
+| --- | --- |
+| 把一个图像分类的 CV 数据集接入评测平台做多模态精度评测，并编写判分规则。 | 主 skill 不触发。即使类别标签是文本，也不加载文本接入指南。 |
+| 在 AISBench 接入一个图像描述分类数据集，LLM 只读已有的文字描述，不看图片。请按预测类别与参考标签是否一致编写判分规则。 | 主 skill 触发并加载数据集接入指南，按文本分类处理。 |
+
 ## 实现用例的执行入口
 
 将下述接口作为**该用例的仓库约定**交给 Agent。新增 `ais_bench/benchmark/configs/datasets/text_qa.py`，沿用示例 `reader_cfg`；配置导出 `load(path)` 和 `evaluate(records, predictions)`。前者读取 JSONL 并保留测试集的 ID、问题与答案；后者接收按 ID 索引的预测，返回 `scores`（每个选中 ID 的 0/1 得分）、`correct`、`denominator`、`accuracy`。真实 AISBench 的配置、DatasetReader 和 CLI 另按目标版本验收。

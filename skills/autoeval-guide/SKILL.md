@@ -1,10 +1,10 @@
 ---
 name: autoeval-guide
-description: 面向模型量化与评测工程。为目标设备选择量化方案、对比基线与候选并判断交付门槛；需要解释退化时做误差诊断。也支持 AISBench 文本精度数据集接入、AutoEval 平台开发与部署恢复、技术详设，以及起草、创建、更新 GitHub Feature Request（FR）或将其与详设同步。
+description: 面向模型量化与评测工程。为目标设备选择量化方案、对比基线与候选并判断交付门槛；需要解释退化时做误差诊断。AISBench 数据集接入与判分仅适用于输入和待评分输出均为文本的 LLM 精度任务，排除图像分类等 CV 或多模态数据集。也支持 AutoEval 平台开发与部署恢复、技术详设，以及起草、创建、更新 GitHub Feature Request（FR）或将其与详设同步。
 metadata:
   author: "jincanguo"
   category: "Software Development"
-  version: "2.1.1"
+  version: "2.1.2"
 ---
 
 # 量化与测评向导
@@ -15,7 +15,7 @@ metadata:
 | --- | --- |
 | 为目标设备选 W4A4 等量化方案，部署候选推理服务做配对测评，或按精度、内存、时延与吞吐门槛判断能否交付 | [量化方案与配对验收](references/quantize-autoeval/guide.md) |
 | 解释量化掉点、从探针定位敏感层、设计回退消融实验 | [量化误差诊断](references/quantization-diagnostics/guide.md) |
-| 将新的 LLM 文本数据集接入 AISBench，确定样本、评分协议与验收证据 | [AISBench 数据集接入](references/aisbench-dataset-onboarding/guide.md) |
+| 将新的 LLM 文本数据集接入 AISBench，确定样本、评分协议与验收证据。按模型实际输入判断：看图输出类别名仍是视觉任务 | [AISBench 数据集接入](references/aisbench-dataset-onboarding/guide.md) |
 | 编写或评审技术详设，按仓库模板起草或创建 FR，更新已有 FR，或对齐详设与 FR 的验收条件 | [技术详设与 FR](references/detailed-design/guide.md) |
 | 修改 AutoEval 源码、修复平台缺陷、接续分支或处理代码 PR | [AutoEval 开发](references/develop-autoeval/guide.md) |
 | 在目标环境安装或升级 AutoEval 平台，排查平台启动故障、恢复或验收服务 | [AutoEval 部署与恢复](references/deploy-autoeval/guide.md) |
